@@ -1,0 +1,25 @@
+name: unzip-mdk
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remplacer le code par le contenu de mdk.zip
+        run: |
+          test -f mdk.zip
+          rm -rf src
+          unzip -o mdk.zip
+          rm mdk.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Mise a jour du projet depuis mdk.zip"
+          git push
+      - name: Lancer la compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml
