@@ -8,16 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remplacer le code par le contenu de mdk.zip
+      - name: Remplacer le code par le contenu du zip a la racine
         run: |
-          test -f mdk.zip
+          ZIP=$(ls ./*.zip | head -n 1)
+          echo "Zip utilise : $ZIP"
           rm -rf src
-          unzip -o mdk.zip
-          rm mdk.zip
+          unzip -o "$ZIP"
+          rm "$ZIP"
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Mise a jour du projet depuis mdk.zip"
+          git commit -m "Mise a jour du projet depuis le zip"
           git push
       - name: Lancer la compilation
         env:
