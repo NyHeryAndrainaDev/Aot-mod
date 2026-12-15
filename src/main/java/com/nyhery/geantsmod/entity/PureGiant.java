@@ -1,5 +1,9 @@
 package com.nyhery.geantsmod.entity;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -14,6 +18,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Premier geant du mod : grand, lent, costaud, attaque joueurs et villageois. */
 public class PureGiant extends Monster
@@ -23,6 +28,8 @@ public class PureGiant extends Monster
         super(type, level);
         // Permet de monter sur des blocs de 2 de haut sans sauter
         this.maxUpStep = 2.0F;
+        // Experience donnee a la mort
+        this.xpReward = 60;
     }
 
     public static AttributeSupplier.Builder createAttributes()
@@ -48,5 +55,38 @@ public class PureGiant extends Monster
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, false));
+    }
+
+    // Un geant ne doit pas disparaitre quand on s'en eloigne un peu
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer)
+    {
+        return distanceToClosestPlayer > 128.0D;
+    }
+
+    // --- Sons (sons de ravageur, plus graves a l'oreille grace au volume) ---
+
+    @Override
+    protected SoundEvent getAmbientSound()
+    {
+        return SoundEvents.RAVAGER_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source)
+    {
+        return SoundEvents.RAVAGER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound()
+    {
+        return SoundEvents.RAVAGER_DEATH;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state)
+    {
+        this.playSound(SoundEvents.RAVAGER_STEP, 1.5F, 0.6F);
     }
 }

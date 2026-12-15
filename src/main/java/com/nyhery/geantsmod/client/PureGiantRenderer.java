@@ -3,13 +3,12 @@ package com.nyhery.geantsmod.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.nyhery.geantsmod.GeantsMod;
 import com.nyhery.geantsmod.entity.PureGiant;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-public class PureGiantRenderer extends MobRenderer<PureGiant, HumanoidModel<PureGiant>>
+public class PureGiantRenderer extends MobRenderer<PureGiant, GiantModel<PureGiant>>
 {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(GeantsMod.MODID, "textures/entity/pure_giant.png");
@@ -17,7 +16,7 @@ public class PureGiantRenderer extends MobRenderer<PureGiant, HumanoidModel<Pure
 
     public PureGiantRenderer(EntityRendererProvider.Context context)
     {
-        super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.5F * SCALE);
+        super(context, new GiantModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.5F * SCALE);
     }
 
     @Override
