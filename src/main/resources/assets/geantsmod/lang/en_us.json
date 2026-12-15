@@ -1,4 +1,6 @@
 {
   "entity.geantsmod.pure_giant": "Giant",
-  "item.geantsmod.pure_giant_spawn_egg": "Giant Spawn Egg"
+  "item.geantsmod.pure_giant_spawn_egg": "Giant Spawn Egg",
+  "entity.geantsmod.stone_colossus": "Stone Colossus",
+  "item.geantsmod.stone_colossus_spawn_egg": "Stone Colossus Spawn Egg"
 }

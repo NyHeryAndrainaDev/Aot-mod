@@ -11,8 +11,15 @@ import net.minecraftforge.fml.common.Mod;
 public class ClientEvents
 {
     @SubscribeEvent
+    public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event)
+    {
+        event.registerLayerDefinition(ColossusModel.LAYER, ColossusModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
         event.registerEntityRenderer(ModEntities.PURE_GIANT.get(), PureGiantRenderer::new);
+        event.registerEntityRenderer(ModEntities.STONE_COLOSSUS.get(), StoneColossusRenderer::new);
     }
 }

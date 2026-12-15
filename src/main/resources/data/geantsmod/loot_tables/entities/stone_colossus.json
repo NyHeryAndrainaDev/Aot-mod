@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cobblestone",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "min": 8, "max": 16 } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "min": 2, "max": 5 } },
+            { "function": "minecraft:looting_enchant", "count": { "min": 0, "max": 2 } }
+          ]
+        }
+      ]
+    }
+  ]
+}
