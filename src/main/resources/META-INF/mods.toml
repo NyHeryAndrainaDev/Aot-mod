@@ -65,3 +65,10 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+# GeckoLib 3 (animations) : a installer dans le dossier mods
+[[dependencies.${mod_id}]]
+modId="geckolib3"
+mandatory=true
+versionRange="[3.1.0,)"
+ordering="NONE"
+side="BOTH"

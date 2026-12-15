@@ -19,10 +19,21 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import software.bernie.geckolib3.core.IAnimatable;
+import software.bernie.geckolib3.core.PlayState;
+import software.bernie.geckolib3.core.builder.AnimationBuilder;
+import software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes;
+import software.bernie.geckolib3.core.controller.AnimationController;
+import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.manager.AnimationData;
+import software.bernie.geckolib3.core.manager.AnimationFactory;
+import software.bernie.geckolib3.util.GeckoLibUtil;
 
 /** Premier geant du mod : grand, lent, costaud, attaque joueurs et villageois. */
-public class PureGiant extends Monster
+public class PureGiant extends Monster implements IAnimatable
 {
+    private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
     public PureGiant(EntityType<? extends PureGiant> type, Level level)
     {
         super(type, level);
@@ -88,5 +99,39 @@ public class PureGiant extends Monster
     protected void playStepSound(BlockPos pos, BlockState state)
     {
         this.playSound(SoundEvents.RAVAGER_STEP, 1.5F, 0.6F);
+    }
+
+    // --- Animations (GeckoLib) ---
+
+    private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event)
+    {
+        if (this.swinging)
+        {
+            event.getController().setAnimation(new AnimationBuilder()
+                    .addAnimation("animation.pure_giant.attack", EDefaultLoopTypes.PLAY_ONCE));
+        }
+        else if (event.isMoving())
+        {
+            event.getController().setAnimation(new AnimationBuilder()
+                    .addAnimation("animation.pure_giant.walk", EDefaultLoopTypes.LOOP));
+        }
+        else
+        {
+            event.getController().setAnimation(new AnimationBuilder()
+                    .addAnimation("animation.pure_giant.idle", EDefaultLoopTypes.LOOP));
+        }
+        return PlayState.CONTINUE;
+    }
+
+    @Override
+    public void registerControllers(AnimationData data)
+    {
+        data.addAnimationController(new AnimationController<>(this, "controller", 5, this::predicate));
+    }
+
+    @Override
+    public AnimationFactory getFactory()
+    {
+        return this.factory;
     }
 }
